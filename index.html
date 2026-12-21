@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="İngilizce" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>İngilizce Çalışma Portalı</title>
+  <meta name="apple-mobile-web-app-title" content="EK English" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/png" href="./assets/app-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/app-icon.png" />
+  <title>Enes Karabulut · İngilizce Atölyesi</title>
   <style>
     :root {
       --bg: #f6f3ec;
@@ -19,7 +21,7 @@
       --navy-fg: #fffefb;
       --sage: #3d7a68;
       --sage-soft: rgba(61, 122, 104, 0.12);
-      --shadow: 0 4px 18px rgba(27, 36, 48, 0.05), 0 1px 3px rgba(27, 36, 48, 0.04);
+      --shadow: 0 6px 24px rgba(27, 36, 48, 0.06), 0 1px 3px rgba(27, 36, 48, 0.04);
       --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
@@ -35,7 +37,7 @@
         --navy-fg: #111824;
         --sage: #62b197;
         --sage-soft: rgba(98, 177, 151, 0.15);
-        --shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
+        --shadow: 0 8px 26px rgba(0, 0, 0, 0.36);
       }
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -46,40 +48,105 @@
       -webkit-font-smoothing: antialiased;
     }
     .wrap {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 36px 18px 64px;
+      padding: 24px 16px 64px;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
-    .hero {
-      padding: 4px 2px;
+    @media (min-width: 600px) {
+      .wrap { padding: 36px 20px 68px; gap: 22px; }
+    }
+
+    /* Full Editorial Hero Banner */
+    .hero-banner {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #172d4c url('./assets/banner.jpg') right center / cover no-repeat;
+      box-shadow: var(--shadow);
+      min-height: 210px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(18, 36, 63, 0.95) 0%, rgba(18, 36, 63, 0.84) 54%, rgba(18, 36, 63, 0.22) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      padding: 26px 24px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 600px) {
+      .hero-banner { min-height: 246px; }
+      .hero-inner { padding: 32px 32px; }
+    }
+    .hero-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .hero-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(246, 243, 236, 0.30);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+      flex-shrink: 0;
     }
     .eyebrow {
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: var(--sage);
-      background: var(--sage-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
+      color: #8ccbb5;
     }
     h1 {
       font-family: var(--serif);
-      margin: 12px 0 8px;
-      font-size: 28px;
+      margin: 4px 0 0;
+      font-size: 24px;
+      line-height: 1.18;
       letter-spacing: -0.015em;
-      color: var(--navy);
+      color: #f6f3ec;
     }
-    .sub {
+    @media (min-width: 600px) {
+      h1 { font-size: 30px; }
+    }
+    .hero-sub {
       margin: 0;
-      font-size: 15px;
-      color: var(--muted);
+      max-width: 440px;
+      font-size: 14px;
+      color: rgba(246, 243, 236, 0.80);
       line-height: 1.55;
     }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .hero-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #f6f3ec;
+      background: rgba(246, 243, 236, 0.12);
+      border: 1px solid rgba(246, 243, 236, 0.18);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* Exam Card */
     .exam-card {
       display: block;
       text-decoration: none;
@@ -146,23 +213,35 @@
       text-align: center;
       font-size: 12.5px;
       color: var(--muted);
-      padding-top: 8px;
+      padding-top: 6px;
       line-height: 1.5;
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="hero">
-      <span class="eyebrow">Kişisel Çalışma Alanı · 21.12.2026</span>
-      <h1>İngilizce Kelime Defteri</h1>
-      <p class="sub">Göz yormayan sade arayüz, tek tek kart veya liste görünümü, US/UK sesli telaffuz ve tam Türkçe cümle çevirileriyle günlük kelime pratiği.</p>
+    <header class="hero-banner">
+      <div class="hero-inner">
+        <div class="hero-brand-row">
+          <img src="./assets/app-icon.png" alt="EK Logo" class="hero-logo" />
+          <div>
+            <span class="eyebrow">English Study Studio</span>
+            <h1>Enes Karabulut<br/>İngilizce Atölyesi</h1>
+          </div>
+        </div>
+        <p class="hero-sub">Kişisel kelime defteri, bağlamsal sınavlar, US &amp; UK sesli telaffuz ve tam Türkçe cümle çevirileriyle günlük İngilizce pratiği.</p>
+        <div class="hero-pills">
+          <span class="hero-pill">31 Aktif Kelime</span>
+          <span class="hero-pill">Metin 2 · Metin 3 · Metin 1</span>
+          <span class="hero-pill">Güncelleme: 21.12.2026</span>
+        </div>
+      </div>
     </header>
 
     <a class="exam-card" href="./sinav-1.html">
       <div class="card-top">
         <span style="color:var(--sage);">Güncel Sınav · B1–C1</span>
-        <span>31 Soru · Metin 2 · Metin 3 · Metin 1</span>
+        <span>31 Soru · 3 Bölüm</span>
       </div>
       <div class="exam-title">Kapsamlı Kelime ve İfade Sınavı</div>
       <p class="exam-desc">Boşluk doldurma, anlam &amp; eş anlam, kalıp ve dilbilgisi sorularıyla tüm kelimeleri aktif hatırlama yöntemiyle pekiştirin.</p>
@@ -175,7 +254,7 @@
       <span class="cta">Çalışmaya Başla →</span>
     </a>
 
-    <footer>İpucu: Telefonunuzda Safari veya Chrome üzerinden "Ana Ekrana Ekle" diyerek uygulama gibi tek dokunuşla açabilirsiniz.</footer>
+    <footer>İpucu: Telefonunuzda Safari veya Chrome üzerinden "Ana Ekrana Ekle" dediğinizde özel <strong>EK</strong> logosuyla uygulama olarak eklenir.</footer>
   </div>
 </body>
 </html>

@@ -19,14 +19,20 @@
       --muted: #66707c;
       --navy: #1d3557;
       --navy-fg: #fffefb;
+      --navy-soft: rgba(29, 53, 87, 0.08);
       --sage: #3d7a68;
       --sage-soft: rgba(61, 122, 104, 0.12);
+      --error: #be4a43;
+      --error-soft: rgba(190, 74, 67, 0.11);
+      --error-border: rgba(190, 74, 67, 0.35);
+      --amber: #a86f1c;
+      --amber-soft: rgba(168, 111, 28, 0.12);
       --shadow: 0 6px 24px rgba(27, 36, 48, 0.06), 0 1px 3px rgba(27, 36, 48, 0.04);
       --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --bg: #14171a;
         --card: #1c2026;
         --surface: #242a32;
@@ -35,191 +41,234 @@
         --muted: #98a2ae;
         --navy: #84aad6;
         --navy-fg: #111824;
+        --navy-soft: rgba(132, 170, 214, 0.14);
         --sage: #62b197;
         --sage-soft: rgba(98, 177, 151, 0.15);
+        --error: #e07670;
+        --error-soft: rgba(224, 118, 112, 0.15);
+        --error-border: rgba(224, 118, 112, 0.40);
+        --amber: #e3af59;
+        --amber-soft: rgba(227, 175, 89, 0.15);
         --shadow: 0 8px 26px rgba(0, 0, 0, 0.36);
       }
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
-      margin: 0; padding: 0;
-      background: var(--bg); color: var(--fg);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
+      margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+      font-family: var(--sans); -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 720px;
+    .hidden { display: none !important; }
+    button, a { font-family: inherit; color: inherit; }
+    button { background: transparent; border: none; cursor: pointer; }
+
+    .page-wrap {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 24px 16px 64px;
+      padding: 20px 16px 64px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
     }
-    @media (min-width: 600px) {
-      .wrap { padding: 36px 20px 68px; gap: 22px; }
+    @media (min-width: 768px) {
+      .page-wrap { padding: 30px 24px 72px; gap: 24px; }
     }
 
     /* Full Editorial Hero Banner */
     .hero-banner {
-      position: relative;
-      border-radius: 22px;
-      overflow: hidden;
+      position: relative; border-radius: 22px; overflow: hidden;
       background: #172d4c url('./assets/banner.jpg') right center / cover no-repeat;
-      box-shadow: var(--shadow);
-      min-height: 210px;
-      display: flex;
-      align-items: flex-end;
+      box-shadow: var(--shadow); min-height: 200px; display: flex; align-items: flex-end;
     }
     .hero-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
+      content: ""; position: absolute; inset: 0;
       background: linear-gradient(100deg, rgba(18, 36, 63, 0.95) 0%, rgba(18, 36, 63, 0.84) 54%, rgba(18, 36, 63, 0.22) 100%);
     }
     .hero-inner {
-      position: relative;
-      z-index: 1;
-      padding: 26px 24px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      position: relative; z-index: 1; padding: 24px 22px; width: 100%;
+      display: flex; flex-direction: column; gap: 12px;
     }
-    @media (min-width: 600px) {
-      .hero-banner { min-height: 246px; }
-      .hero-inner { padding: 32px 32px; }
+    @media (min-width: 640px) {
+      .hero-banner { min-height: 228px; }
+      .hero-inner { padding: 30px 32px; }
     }
-    .hero-brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .hero-brand-row { display: flex; align-items: center; gap: 14px; }
     .hero-logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 15px;
+      width: 56px; height: 56px; border-radius: 15px;
       border: 1.5px solid rgba(246, 243, 236, 0.30);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
-      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32); flex-shrink: 0;
     }
     .eyebrow {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-      color: #8ccbb5;
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.13em; text-transform: uppercase; color: #8ccbb5;
     }
     h1 {
-      font-family: var(--serif);
-      margin: 4px 0 0;
-      font-size: 24px;
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      color: #f6f3ec;
+      font-family: var(--serif); margin: 4px 0 0; font-size: 24px;
+      line-height: 1.18; letter-spacing: -0.015em; color: #f6f3ec;
     }
-    @media (min-width: 600px) {
-      h1 { font-size: 30px; }
-    }
-    .hero-sub {
-      margin: 0;
-      max-width: 440px;
-      font-size: 14px;
-      color: rgba(246, 243, 236, 0.80);
-      line-height: 1.55;
-    }
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 2px;
-    }
+    @media (min-width: 640px) { h1 { font-size: 30px; } }
+    .hero-sub { margin: 0; max-width: 500px; font-size: 14px; color: rgba(246, 243, 236, 0.82); line-height: 1.55; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
     .hero-pill {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #f6f3ec;
-      background: rgba(246, 243, 236, 0.12);
-      border: 1px solid rgba(246, 243, 236, 0.18);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-size: 11.5px; font-weight: 600; color: #f6f3ec;
+      background: rgba(246, 243, 236, 0.12); border: 1px solid rgba(246, 243, 236, 0.18);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      padding: 4px 10px; border-radius: 999px;
     }
 
-    /* Exam Card */
+    /* 2-Column Editorial Layout (Left: Exams + Mistakes | Right: Word of the Day) */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .main-grid { grid-template-columns: 1fr 340px; gap: 24px; }
+      .sidebar-col { position: sticky; top: 20px; }
+    }
+
+    .section-label {
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted); margin: 0 0 12px 2px;
+    }
+
+    /* Exam Cards Grid */
+    .exams-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 600px) {
+      .exams-grid { grid-template-columns: 1fr 1fr; }
+    }
+
     .exam-card {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between;
+      text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
       transition: border-color 0.18s ease, transform 0.14s ease;
     }
     .exam-card:hover { border-color: var(--navy); transform: translateY(-2px); }
     .exam-card:active { transform: scale(0.99); }
+    .exam-card.featured {
+      grid-column: 1 / -1;
+      border-color: color-mix(in srgb, var(--navy) 30%, var(--border));
+    }
     .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--muted);
-      font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); font-weight: 600;
+    }
+    .score-pill {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--sage-soft); color: var(--sage);
     }
     .exam-title {
-      font-family: var(--serif);
-      margin: 10px 0 8px;
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--fg);
+      font-family: var(--serif); margin: 10px 0 6px; font-size: 19px; font-weight: 700; color: var(--fg); line-height: 1.25;
     }
-    .exam-desc {
-      margin: 0 0 18px;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.58;
-    }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 20px;
-    }
-    .tag {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 9px;
-      background: var(--surface);
-      color: var(--muted);
-    }
+    .exam-desc { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .exam-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
     .cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 11px 20px;
-      border-radius: 12px;
-      background: var(--navy);
-      color: var(--navy-fg);
-      font-size: 14.5px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 8px 15px; border-radius: 10px; background: var(--navy);
+      color: var(--navy-fg); font-size: 13px; font-weight: 600;
     }
+    .cta-subtle {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 13px; border-radius: 10px; background: var(--surface);
+      color: var(--navy); font-size: 13px; font-weight: 700;
+    }
+
+    /* Weak Words / Saved Mistakes Card */
+    .weak-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
+      margin-top: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .weak-card.has-items { border-color: var(--error-border); }
+    .weak-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .weak-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 9px;
+      background: var(--error-soft); border: 1px solid var(--error-border);
+      color: var(--fg); font-size: 12.5px; font-weight: 600;
+    }
+    .weak-chip .cnt {
+      font-size: 11px; font-weight: 700; color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 7px 13px; min-height: 34px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--fg); font-size: 12.5px; font-weight: 600; text-decoration: none;
+      transition: all 0.15s;
+    }
+    .btn:hover { border-color: var(--navy); }
+    .btn-navy { background: var(--navy); border-color: var(--navy); color: var(--navy-fg); }
+    .btn-navy:hover { opacity: 0.92; }
+    .btn-speaking { border-color: var(--sage) !important; background: var(--sage-soft) !important; color: var(--sage) !important; }
+
+    /* Right Sidebar: Word of the Day Widget */
+    .wotd-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .wotd-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .wotd-badge {
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--sage); background: var(--sage-soft); padding: 4px 9px; border-radius: 999px;
+    }
+    .wotd-seg {
+      display: inline-flex; padding: 2px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border); gap: 2px;
+    }
+    .wotd-seg button {
+      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; color: var(--muted);
+    }
+    .wotd-seg button.active { background: var(--card); color: var(--navy); }
+
+    .wotd-word {
+      font-family: var(--serif); font-size: 26px; font-weight: 700;
+      color: var(--navy); line-height: 1.15; margin: 2px 0 0;
+    }
+    .wotd-meta {
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+      font-size: 12px; color: var(--muted); font-weight: 600;
+    }
+    .wotd-meaning {
+      padding: 12px 14px; border-radius: 12px; background: var(--surface);
+      font-size: 14.5px; font-weight: 600; color: var(--fg); line-height: 1.45;
+    }
+    .wotd-ex-box {
+      display: flex; flex-direction: column; gap: 7px;
+      padding-top: 10px; border-top: 1px solid var(--border);
+    }
+    .wotd-en { font-size: 14px; font-style: italic; color: var(--fg); line-height: 1.5; margin: 0; }
+    .wotd-tr { font-size: 13px; color: var(--muted); line-height: 1.45; margin: 0; }
+    .wotd-note {
+      font-size: 12px; color: var(--muted); background: var(--bg);
+      padding: 9px 11px; border-radius: 9px; line-height: 1.45;
+    }
+    .wotd-actions {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding-top: 10px; border-top: 1px solid var(--border);
+    }
+
     footer {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--muted);
-      padding-top: 6px;
-      line-height: 1.5;
+      text-align: center; font-size: 12.5px; color: var(--muted); padding-top: 6px; line-height: 1.5;
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="page-wrap">
+
+    <!-- Editorial Branded Hero Banner -->
     <header class="hero-banner">
       <div class="hero-inner">
         <div class="hero-brand-row">
@@ -229,7 +278,7 @@
             <h1>Enes Karabulut<br/>İngilizce Atölyesi</h1>
           </div>
         </div>
-        <p class="hero-sub">Kişisel kelime defteri, bağlamsal sınavlar, US &amp; UK sesli telaffuz ve tam Türkçe cümle çevirileriyle günlük İngilizce pratiği.</p>
+        <p class="hero-sub">Kişisel kelime defterinden oluşturulan bölüm bazlı sınavlar, günün kelimesi köşesi ve otomatik hata takibiyle sistemli İngilizce pratiği.</p>
         <div class="hero-pills">
           <span class="hero-pill">31 Aktif Kelime</span>
           <span class="hero-pill">Metin 2 · Metin 1</span>
@@ -238,23 +287,765 @@
       </div>
     </header>
 
-    <a class="exam-card" href="./sinav-1.html">
-      <div class="card-top">
-        <span style="color:var(--sage);">Güncel Sınav · B1–C1</span>
-        <span>31 Soru · 3 Bölüm</span>
+    <!-- 2-Column Main Workspace -->
+    <div class="main-grid">
+
+      <!-- LEFT COLUMN: Separate Exams + Persistent Mistake Tracker -->
+      <div>
+        <h2 class="section-label">Sınav Modülleri</h2>
+        <div class="exams-grid">
+
+          <!-- Karma Sınav (Full) -->
+          <a class="exam-card featured" href="./sinav-1.html">
+            <div>
+              <div class="card-top">
+                <span style="color:var(--sage);">Tüm Bölümler · Karma Sınav</span>
+                <span id="score-all" class="score-pill hidden"></span>
+              </div>
+              <div class="exam-title">Kapsamlı Kelime ve İfade Sınavı</div>
+              <p class="exam-desc">Tüm 31 kelimeyi boşluk doldurma, anlam ve kalıp soruları bir arada olacak şekilde test edin.</p>
+            </div>
+            <div class="exam-foot">
+              <span style="font-size:12.5px; color:var(--muted); font-weight:600;">31 Soru · Metin 2 · Metin 1</span>
+              <span class="cta">Karma Sınava Başla →</span>
+            </div>
+          </a>
+
+          <!-- Sınav 1: Boşluk Doldurma -->
+          <a class="exam-card" href="./sinav-1.html?sec=1">
+            <div>
+              <div class="card-top">
+                <span>Bölüm 1 · Bağlam</span>
+                <span id="score-sec1" class="score-pill hidden"></span>
+              </div>
+              <div class="exam-title">Boşluk Doldurma Sınavı</div>
+              <p class="exam-desc">Cümle içi anlam akışına ve eşdizimlere göre en doğru kelimeyi seçme pratiği.</p>
+            </div>
+            <div class="exam-foot">
+              <span style="font-size:12px; color:var(--muted); font-weight:600;">12 Soru</span>
+              <span class="cta-subtle">Başla →</span>
+            </div>
+          </a>
+
+          <!-- Sınav 2: Anlam & Eş Anlam -->
+          <a class="exam-card" href="./sinav-1.html?sec=2">
+            <div>
+              <div class="card-top">
+                <span>Bölüm 2 · Kelime Bilgisi</span>
+                <span id="score-sec2" class="score-pill hidden"></span>
+              </div>
+              <div class="exam-title">Anlam &amp; Eş Anlam Sınavı</div>
+              <p class="exam-desc">Türkçe karşılık, yakın anlam ve kelime nüanslarını hızlıca pekiştirme testi.</p>
+            </div>
+            <div class="exam-foot">
+              <span style="font-size:12px; color:var(--muted); font-weight:600;">10 Soru</span>
+              <span class="cta-subtle">Başla →</span>
+            </div>
+          </a>
+
+          <!-- Sınav 3: Kalıp, Deyim & Dilbilgisi -->
+          <a class="exam-card" href="./sinav-1.html?sec=3">
+            <div>
+              <div class="card-top">
+                <span>Bölüm 3 · Yapı &amp; Kullanım</span>
+                <span id="score-sec3" class="score-pill hidden"></span>
+              </div>
+              <div class="exam-title">Kalıp, Deyim &amp; Dilbilgisi</div>
+              <p class="exam-desc">Kalıp ifadeler, düzensiz fiil çekimleri ve participle yapıları üzerine odaklı sınav.</p>
+            </div>
+            <div class="exam-foot">
+              <span style="font-size:12px; color:var(--muted); font-weight:600;">9 Soru</span>
+              <span class="cta-subtle">Başla →</span>
+            </div>
+          </a>
+
+          <!-- Özel Sınav: Zayıf Kelimelerim -->
+          <a id="card-weak-exam" class="exam-card" href="./sinav-1.html?mode=weak">
+            <div>
+              <div class="card-top">
+                <span style="color:var(--error);">Kişisel Tekrar</span>
+                <span id="weak-count-pill" class="score-pill" style="background:var(--error-soft); color:var(--error);">0 kelime</span>
+              </div>
+              <div class="exam-title">Zayıf Kelimelerim Sınavı</div>
+              <p class="exam-desc">Sınavlarda yanlış yaptığınız kelimelerden otomatik oluşan özel tekrar testi.</p>
+            </div>
+            <div class="exam-foot">
+              <span style="font-size:12px; color:var(--muted); font-weight:600;">Cihazda saklanır</span>
+              <span class="cta-subtle" style="color:var(--error);">Tekrar Et →</span>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Persistent Saved Mistakes Panel -->
+        <section id="weak-panel" class="weak-card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <h3 style="margin:0; font-family:var(--serif); font-size:18px;">Kayıtlı Zayıf Kelimelerim</h3>
+              <p id="weak-subtitle" style="margin:3px 0 0; font-size:12.5px; color:var(--muted);">
+                Sınavlarda yanlış cevapladığınız kelimeler bu tarayıcıda otomatik saklanır; doğru bildikçe listeden düşer.
+              </p>
+            </div>
+            <div id="overall-stat" style="font-size:12px; font-weight:700; color:var(--sage);"></div>
+          </div>
+
+          <div id="weak-chips" class="weak-chips"></div>
+
+          <div id="weak-actions" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px solid var(--border);">
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <a id="btn-start-weak" href="./sinav-1.html?mode=weak" class="btn btn-navy hidden">Zayıf Kelimelerden Sınav Başlat →</a>
+              <button id="btn-copy-weak" type="button" class="btn hidden">Excel İçin Listeyi Kopyala</button>
+            </div>
+            <button id="btn-clear-history" type="button" class="btn hidden" style="color:var(--muted);">Geçmişi Sıfırla</button>
+          </div>
+        </section>
       </div>
-      <div class="exam-title">Kapsamlı Kelime ve İfade Sınavı</div>
-      <p class="exam-desc">Boşluk doldurma, anlam &amp; eş anlam, kalıp ve dilbilgisi sorularıyla tüm kelimeleri aktif hatırlama yöntemiyle pekiştirin.</p>
-      <div class="tags">
-        <span class="tag">Kart / Liste Modu</span>
-        <span class="tag">US &amp; UK Telaffuz</span>
-        <span class="tag">Tam Türkçe Çeviri</span>
-        <span class="tag">Yanlış Tekrarı</span>
-      </div>
-      <span class="cta">Çalışmaya Başla →</span>
-    </a>
+
+      <!-- RIGHT SIDEBAR: Word of the Day / Periodic Word Spotlight -->
+      <aside class="sidebar-col">
+        <h2 class="section-label">Kelime Köşesi</h2>
+        <div class="wotd-card">
+          <div class="wotd-head">
+            <span id="wotd-period-badge" class="wotd-badge">Günün Kelimesi</span>
+            <div class="wotd-seg" role="group" aria-label="Değişim Süresi">
+              <button id="period-day" type="button" class="active">Günlük</button>
+              <button id="period-4h" type="button">4 Saat</button>
+            </div>
+          </div>
+
+          <div>
+            <div id="wotd-word" class="wotd-word">alleviate</div>
+            <div id="wotd-meta" class="wotd-meta" style="margin-top:6px;"></div>
+          </div>
+
+          <div id="wotd-meaning" class="wotd-meaning"></div>
+
+          <div class="wotd-ex-box">
+            <p id="wotd-en" class="wotd-en"></p>
+            <p id="wotd-tr" class="wotd-tr"></p>
+          </div>
+
+          <div id="wotd-note" class="wotd-note hidden"></div>
+
+          <div class="wotd-actions">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="wotd-listen-us" type="button" class="btn" title="Amerikan aksanıyla dinle">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span>US</span>
+              </button>
+              <button id="wotd-listen-uk" type="button" class="btn" title="İngiliz aksanıyla dinle">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span>UK</span>
+              </button>
+              <button id="wotd-listen-sent" type="button" class="btn" title="Örnek cümleyi dinle">Cümle</button>
+            </div>
+            <button id="wotd-next" type="button" class="btn" title="Başka bir kelime göster">Değiştir ↻</button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
 
     <footer>İpucu: Telefonunuzda Safari veya Chrome üzerinden "Ana Ekrana Ekle" dediğinizde özel <strong>EK</strong> logosuyla uygulama olarak eklenir.</footer>
   </div>
+
+  <script>
+    const WOTD_LIST = [
+  {
+    "id": 1,
+    "word": "alleviate",
+    "spokenWord": "alleviate",
+    "pos": "Fiil",
+    "meaning": "hafifletmek, azaltmak (korku, acı)",
+    "sentence": "Doctors prescribed a new physical therapy program to alleviate the patient's chronic back pain.",
+    "translation": "Doktorlar, hastanın kronik sırt ağrısını <strong>hafifletmek</strong> için yeni bir fizik tedavi programı reçete etti.",
+    "related": "ease, relieve, mitigate, lessen, soothe",
+    "notes": "Sık eşdizimler: alleviate pain / fear / stress / poverty / symptoms.",
+    "source": "Metin 2",
+    "level": "C1"
+  },
+  {
+    "id": 2,
+    "word": "comply (with)",
+    "spokenWord": "comply with",
+    "pos": "Fiil",
+    "meaning": "emirlere uymak, denileni yapmak",
+    "sentence": "Every construction company operating in the region must comply with the updated earthquake safety regulations.",
+    "translation": "Bölgede faaliyet gösteren her inşaat şirketi, güncellenen deprem güvenliği yönetmeliklerine <strong>uymak</strong> zorundadır.",
+    "related": "obey, follow, adhere to, abide by; compliance (uyum)",
+    "notes": "Her zaman 'with' edatıyla kullanılır (comply with rules/orders). (Eski yazım 'comlpy' düzeltildi.)",
+    "source": "Metin 2",
+    "level": "C1"
+  },
+  {
+    "id": 3,
+    "word": "futile",
+    "spokenWord": "futile",
+    "pos": "Sıfat",
+    "meaning": "beyhude, boşa, faydasız",
+    "sentence": "Trying to stop the rising floodwaters with just a few sandbags proved to be a futile effort.",
+    "translation": "Yükselen sel sularını yalnızca birkaç kum torbasıyla durdurmaya çalışmak <strong>beyhude (boşa)</strong> bir çaba oldu.",
+    "related": "pointless, useless, vain, fruitless; futility (boşunalık)",
+    "notes": "Sık kalıp: 'a futile attempt / effort' (boşuna bir çaba).",
+    "source": "Metin 2",
+    "level": "C1"
+  },
+  {
+    "id": 4,
+    "word": "perceive",
+    "spokenWord": "perceive",
+    "pos": "Fiil",
+    "meaning": "algılamak",
+    "sentence": "People from different cultural backgrounds may perceive the exact same gesture in completely different ways.",
+    "translation": "Farklı kültürel geçmişlerden gelen insanlar, birebir aynı jesti tamamen farklı şekillerde <strong>algılayabilirler</strong>.",
+    "related": "notice, sense, recognize, view as; perception (algı)",
+    "notes": "Sık kalıp: 'perceive sth as sth' (bir şeyi ... olarak algılamak).",
+    "source": "Metin 2",
+    "level": "B2"
+  },
+  {
+    "id": 5,
+    "word": "hostile",
+    "spokenWord": "hostile",
+    "pos": "Sıfat",
+    "meaning": "düşman, saldırgan",
+    "sentence": "The explorers struggled to survive in a hostile environment characterized by freezing winds and scarce food.",
+    "translation": "Kâşifler, dondurucu rüzgârların ve kıt yiyeceğin hâkim olduğu <strong>çetin / düşmanca</strong> bir ortamda hayatta kalmak için mücadele etti.",
+    "related": "unfriendly, aggressive, antagonistic; hostility (düşmanlık)",
+    "notes": "Edatı: 'hostile to / towards' (bir şeye karşı düşmanca).",
+    "source": "Metin 2",
+    "level": "B2"
+  },
+  {
+    "id": 6,
+    "word": "by far",
+    "spokenWord": "by far",
+    "pos": "İfade / Kalıp",
+    "meaning": "açık ara",
+    "sentence": "Among all the candidates we interviewed this week, Selin was by far the most articulate and well-prepared.",
+    "translation": "Bu hafta mülakata aldığımız tüm adaylar arasında Selin, <strong>açık ara</strong> en akıcı konuşan ve en donanımlı olandı.",
+    "related": "undoubtedly, easily, far and away",
+    "notes": "Genellikle superlative (the best / the largest) yapıları güçlendirmek için kullanılır.",
+    "source": "Metin 2",
+    "level": "B2"
+  },
+  {
+    "id": 7,
+    "word": "in an attempt (to)",
+    "spokenWord": "in an attempt to",
+    "pos": "İfade / Kalıp",
+    "meaning": "bir çaba içerisinde, ... amacıyla",
+    "sentence": "The municipality expanded the subway network in an attempt to reduce rush-hour traffic congestion.",
+    "translation": "Belediye, yoğun saatlerdeki trafik sıkışıklığını azaltmak <strong>amacıyla (bir çaba içerisinde)</strong> metro ağını genişletti.",
+    "related": "in an effort to, with the aim of, trying to",
+    "notes": "Genellikle 'in an attempt to + V1' yapısıyla amaç bildirir.",
+    "source": "Metin 2",
+    "level": "B2"
+  },
+  {
+    "id": 8,
+    "word": "exercise control",
+    "spokenWord": "exercise control",
+    "pos": "İfade / Kalıp",
+    "meaning": "kontrol gerçekleştirmek, kontrol uygulamak",
+    "sentence": "Parents should exercise reasonable control over how much time young children spend on screens.",
+    "translation": "Ebeveynler, küçük çocukların ekran başında ne kadar zaman geçirdiği konusunda makul bir <strong>kontrol uygulamalıdır (gerçekleştirmelidir)</strong>.",
+    "related": "exert control, maintain control, regulate",
+    "notes": "'exercise' burada 'uygulamak/kullanmak' (exercise power/authority) anlamındadır.",
+    "source": "Metin 2",
+    "level": "C1"
+  },
+  {
+    "id": 9,
+    "word": "anxious",
+    "spokenWord": "anxious",
+    "pos": "Sıfat",
+    "meaning": "arzulu, heyecanlı (ayrıca: endişeli, kaygılı)",
+    "sentence": "The students were anxious to hear the scholarship results after waiting for three long months.",
+    "translation": "Öğrenciler, üç uzun ay bekledikten sonra burs sonuçlarını duymak için <strong>çok heyecanlı ve istekliydiler</strong>.",
+    "related": "eager, keen / worried, nervous; anxiety (kaygı)",
+    "notes": "'anxious to do sth' = çok istekli; 'anxious about sth' = endişeli.",
+    "source": "Metin 1",
+    "level": "B2"
+  },
+  {
+    "id": 10,
+    "word": "gather",
+    "spokenWord": "gather",
+    "pos": "Fiil",
+    "meaning": "toplamak, toplanmak",
+    "sentence": "Before writing the final report, the research team needs to gather more reliable evidence from the field.",
+    "translation": "Araştırma ekibi, nihai raporu yazmadan önce sahadan daha güvenilir kanıtlar <strong>toplamak</strong> zorunda.",
+    "related": "collect, assemble, come together, accumulate",
+    "notes": "Hem geçişli (gather data: veri toplamak) hem geçişsiz (bir araya gelmek) kullanılır.",
+    "source": "Metin 1",
+    "level": "B1"
+  },
+  {
+    "id": 11,
+    "word": "get away with / without something",
+    "spokenWord": "get away with",
+    "pos": "Phrasal Verb",
+    "meaning": "bir şeyi yapıp (veya yapmadan) paçayı yırtmak",
+    "sentence": "He ignored the safety protocol twice, yet somehow managed to get away with it without receiving a warning.",
+    "translation": "Güvenlik protokolünü iki kez görmezden geldi, ancak bir şekilde hiçbir uyarı almadan <strong>paçayı yırtmayı</strong> başardı.",
+    "related": "escape punishment, go unpunished",
+    "notes": "Hatalı bir işten cezasız kurtulmak veya bir şey olmadan idare etmek.",
+    "source": "Metin 1",
+    "level": "B2"
+  },
+  {
+    "id": 12,
+    "word": "slip out of (slipped out of)",
+    "spokenWord": "slip out of",
+    "pos": "Phrasal Verb",
+    "meaning": "sıvışmak, aradan kaymak",
+    "sentence": "Feeling a sudden headache, Emre quietly slipped out of the lecture hall through the back door.",
+    "translation": "Ani bir baş ağrısı hisseden Emre, arka kapıdan sessizce konferans salonundan <strong>sıvıştı (aradan kaydı)</strong>.",
+    "related": "sneak out, creep out, escape unnoticed",
+    "notes": "Geçmiş hali 'slipped' (çift p ile). Dikkat çekmeden ayrılmak demektir.",
+    "source": "Metin 1",
+    "level": "B2"
+  },
+  {
+    "id": 13,
+    "word": "sermon",
+    "spokenWord": "sermon",
+    "pos": "İsim",
+    "meaning": "vaaz, hutbe",
+    "sentence": "The speaker delivered a moving sermon on patience.",
+    "translation": "Örnek cümle: <em>The speaker delivered a moving sermon on patience.</em> → Konuşmacı sabır üzerine etkileyici bir <strong>vaaz (hutbe)</strong> verdi.",
+    "related": "preach (vaaz vermek), speech, lecture",
+    "notes": "Kalıp: deliver / give a sermon (vaaz vermek).",
+    "source": "Metin 1",
+    "level": "C1"
+  },
+  {
+    "id": 14,
+    "word": "congregation",
+    "spokenWord": "congregation",
+    "pos": "İsim",
+    "meaning": "cami/kilise cemaati, insan topluluğu",
+    "sentence": "The congregation listened quietly during the service.",
+    "translation": "Örnek cümle: <em>The congregation listened quietly during the service.</em> → <strong>Cemaat</strong> ibadet boyunca sessizce dinledi.",
+    "related": "assembly, gathering, crowd, congregate (toplanmak)",
+    "notes": "Özellikle ibadethanede toplanan cemaat için kullanılır.",
+    "source": "Metin 1",
+    "level": "C1"
+  },
+  {
+    "id": 15,
+    "word": "scour",
+    "spokenWord": "scour",
+    "pos": "Fiil",
+    "meaning": "ovalamak (sert bir şeyle)",
+    "sentence": "He had to scour the burnt pot with steel wool.",
+    "translation": "Yanmış tencereyi bulaşık teliyle <strong>iyice ovalamak</strong> zorunda kaldı.",
+    "related": "scrub, scrape, polish / search thoroughly",
+    "notes": "İkinci yaygın anlamı: didik didik aramak (scour the area/internet).",
+    "source": "Metin 2",
+    "level": "C1"
+  },
+  {
+    "id": 16,
+    "word": "scrub",
+    "spokenWord": "scrub",
+    "pos": "Fiil",
+    "meaning": "ovalamak, fırçalayarak temizlemek",
+    "sentence": "Surgeons scrub their hands thoroughly before surgery.",
+    "translation": "Örnek cümle: <em>Surgeons scrub their hands thoroughly before surgery.</em> → Cerrahlar ameliyattan önce ellerini iyice <strong>fırçalayarak ovalarlar</strong>.",
+    "related": "scour, rub hard, clean thoroughly",
+    "notes": "Özellikle fırça veya sabunla bastırarak ovalamak/yıkamak anlamında.",
+    "source": "Metin 2",
+    "level": "B2"
+  },
+  {
+    "id": 17,
+    "word": "warfare",
+    "spokenWord": "warfare",
+    "pos": "İsim",
+    "meaning": "savaşla ilgili her şey, savaş",
+    "sentence": "Modern technology has transformed the nature of warfare.",
+    "translation": "Örnek cümle: <em>Modern technology has transformed the nature of warfare.</em> → Modern teknoloji <strong>savaşın (harbin)</strong> doğasını dönüştürdü.",
+    "related": "combat, armed conflict, fighting",
+    "notes": "Sayılamayan isimdir (uncountable). Örn: cyber warfare, biological warfare.",
+    "source": "Metin 2",
+    "level": "C1"
+  },
+  {
+    "id": 18,
+    "word": "battle",
+    "spokenWord": "battle",
+    "pos": "İsim",
+    "meaning": "savaş mücadeleleri, muharebe",
+    "sentence": "We may have lost the battle, but we have not lost the war yet.",
+    "translation": "<strong>Muharebeyi (bu çarpışmayı)</strong> kaybetmiş olabiliriz ama savaşı henüz kaybetmedik.",
+    "related": "fight, struggle, combat, clash",
+    "notes": "'war' genel savaş, 'battle' ise onun içindeki tekil çarpışma/mücadeledir.",
+    "source": "Metin 2",
+    "level": "B1"
+  },
+  {
+    "id": 19,
+    "word": "germ",
+    "spokenWord": "germ",
+    "pos": "İsim",
+    "meaning": "mikrop, bakteri",
+    "sentence": "Washing your hands with soap kills germs.",
+    "translation": "Örnek cümle: <em>Washing your hands with soap kills germs.</em> → Ellerinizi sabunla yıkamak <strong>mikropları</strong> öldürür.",
+    "related": "microbe, bacterium, pathogen",
+    "notes": "Hastalık yapan mikroorganizmalar için günlük dilde yaygın terim.",
+    "source": "Metin 2",
+    "level": "B2"
+  },
+  {
+    "id": 20,
+    "word": "multicelled",
+    "spokenWord": "multicelled",
+    "pos": "Sıfat",
+    "meaning": "çok hücreli",
+    "sentence": "Humans and trees are multicelled organisms.",
+    "translation": "İnsanlar ve ağaçlar <strong>çok hücreli</strong> organizmalardır.",
+    "related": "multicellular; cell (hücre), single-celled (tek hücreli)",
+    "notes": "cell: hücre. Bilimsel metinlerde 'multicellular' da çok sık geçer.",
+    "source": "Metin 2",
+    "level": "C1"
+  },
+  {
+    "id": 21,
+    "word": "combined",
+    "spokenWord": "combined",
+    "pos": "Sıfat",
+    "meaning": "toptan, birleşmiş vaziyette",
+    "sentence": "The combined weight of all microbes on Earth is enormous.",
+    "translation": "Dünya üzerindeki tüm mikropların <strong>toptan (birleşmiş)</strong> ağırlığı muazzamdır.",
+    "related": "joint, united, total, collective; combine (birleştirmek)",
+    "notes": "Birleşik toplam miktar/etki bildirir (combined effort / weight).",
+    "source": "Metin 2",
+    "level": "B2"
+  },
+  {
+    "id": 22,
+    "word": "dirt",
+    "spokenWord": "dirt",
+    "pos": "İsim",
+    "meaning": "kir, toprak",
+    "sentence": "The rain washed all the dirt off the windows.",
+    "translation": "Örnek cümle: <em>The rain washed all the dirt off the windows.</em> → Yağmur pencerelerdeki tüm <strong>kiri</strong> yıkayıp temizledi.",
+    "related": "soil, mud, grime, filth; dirty (kirli)",
+    "notes": "Sayılamayan isimdir (uncountable). Amerikan İngilizcesinde 'toprak' anlamında sıktır.",
+    "source": "Metin 2",
+    "level": "B1"
+  },
+  {
+    "id": 23,
+    "word": "about to do something",
+    "spokenWord": "about to",
+    "pos": "İfade / Kalıp",
+    "meaning": "bir şey yapmak üzere olmak",
+    "sentence": "We were just about to leave the restaurant when it suddenly started pouring with rain.",
+    "translation": "Tam restorandan ayrılmak <strong>üzereydik</strong> ki aniden sağanak yağmur başladı.",
+    "related": "on the verge of, on the point of",
+    "notes": "'be about to + V1' yapısıyla çok yakın geleceği ifade eder.",
+    "source": "Metin 1",
+    "level": "B1"
+  },
+  {
+    "id": 24,
+    "word": "having + V3",
+    "spokenWord": "having reviewed",
+    "pos": "Dilbilgisi",
+    "meaning": "... yapan / eden, ... yaptıktan sonra",
+    "sentence": "Having reviewed all the notes carefully, Deniz felt completely ready for the vocabulary quiz.",
+    "translation": "Tüm notları dikkatlice <strong>gözden geçirdikten sonra</strong> Deniz, kelime sınavına tamamen hazır hissetti.",
+    "related": "Perfect Participle (After + Subject + had V3)",
+    "notes": "Ana eylemden önce tamamlanan eylemi kısaltarak (participle clause) anlatır.",
+    "source": "Metin 1",
+    "level": "B2"
+  },
+  {
+    "id": 25,
+    "word": "to be at a loss",
+    "spokenWord": "to be at a loss",
+    "pos": "İfade / Kalıp",
+    "meaning": "ne yapacağını bilmemek, söyleyecek söz bulamamak",
+    "sentence": "When the unexpected question was asked, the spokesperson was completely at a loss for words.",
+    "translation": "Beklenmedik soru sorulduğunda sözcü tamamen <strong>söyleyecek söz bulamadı (ne yapacağını bilemedi)</strong>.",
+    "related": "be bewildered, be puzzled, not know what to do",
+    "notes": "Sık kalıp: 'be at a loss for words' (söyleyecek söz bulamamak).",
+    "source": "Metin 1",
+    "level": "C1"
+  },
+  {
+    "id": 26,
+    "word": "puzzled people",
+    "spokenWord": "puzzled people",
+    "pos": "İfade / Kalıp",
+    "meaning": "kafası karışmış insanlar",
+    "sentence": "The vague and contradictory announcement left a hall full of puzzled people.",
+    "translation": "Belirsiz ve çelişkili duyuru, geride <strong>kafası karışmış insanlarla</strong> dolu bir salon bıraktı.",
+    "related": "confused, bewildered, perplexed",
+    "notes": "puzzled (-ed): kafası karışmış kişi; puzzling (-ing): kafa karıştırıcı şey.",
+    "source": "Metin 1",
+    "level": "B2"
+  },
+  {
+    "id": 27,
+    "word": "seat",
+    "spokenWord": "be seated",
+    "pos": "Fiil",
+    "meaning": "oturmak, oturtmak",
+    "sentence": "Ladies and gentlemen, please be seated; the conference will begin in two minutes.",
+    "translation": "Bayanlar ve baylar, lütfen <strong>yerlerinize oturunuz</strong>; konferans iki dakika içinde başlayacak.",
+    "related": "be seated, sit down, accommodate",
+    "notes": "İsim: koltuk/yer; fiil: oturtmak veya 'be seated' (oturmak).",
+    "source": "Metin 1",
+    "level": "B1"
+  },
+  {
+    "id": 28,
+    "word": "act",
+    "spokenWord": "act",
+    "pos": "İsim",
+    "meaning": "eylem, hareket",
+    "sentence": "Returning a lost wallet untouched is a genuine act of honesty and kindness.",
+    "translation": "Kayıp bir cüzdanı dokunmadan geri vermek, gerçek bir dürüstlük ve nezaket <strong>eylemidir (davranışıdır)</strong>.",
+    "related": "action, deed, behavior; act (fiil: davranmak)",
+    "notes": "Kalıp: 'an act of kindness / courage / violence'.",
+    "source": "Metin 2",
+    "level": "B1"
+  },
+  {
+    "id": 29,
+    "word": "misunderstand",
+    "spokenWord": "misunderstand",
+    "pos": "Fiil",
+    "meaning": "yanlış anlamak (not: yanlış anlatmak için 'mislead/misstate')",
+    "sentence": "I only wanted to offer constructive feedback. Please don't misunderstand my intentions.",
+    "translation": "Sadece yapıcı bir geri bildirim sunmak istedim — lütfen niyetimi <strong>yanlış anlama</strong>.",
+    "related": "misinterpret, get the wrong idea; misunderstanding",
+    "notes": "2. ve 3. hali: misunderstood (düzensiz fiil).",
+    "source": "Metin 2",
+    "level": "B1"
+  },
+  {
+    "id": 30,
+    "word": "bug",
+    "spokenWord": "bug",
+    "pos": "İsim",
+    "meaning": "böcek, mikrop",
+    "sentence": "Half the office caught a nasty stomach bug last week.",
+    "translation": "Doğru cümle çevirisi: Ofisin yarısı geçen hafta kötü bir mide <strong>mikrobu (enfeksiyonu)</strong> kaptı.",
+    "related": "insect, germ, virus / software error (yazılım hatası)",
+    "notes": "Günlük dilde hafif enfeksiyon ('catch a bug') ve teknolojide yazılım hatası demektir.",
+    "source": "Metin 2",
+    "level": "B1"
+  },
+  {
+    "id": 31,
+    "word": "draw breath",
+    "spokenWord": "draw breath",
+    "pos": "İfade / Kalıp",
+    "meaning": "nefes alıp vermek",
+    "sentence": "He drew his last breath peacefully surrounded by his family.",
+    "translation": "Ailesiyle çevrili hâlde huzur içinde son <strong>nefesini verdi (aldı)</strong>.",
+    "related": "breathe, inhale, take a breath",
+    "notes": "draw - drew - drawn (düzensiz fiil). Edebi ve vurgulu anlatımlarda kullanılır.",
+    "source": "Metin 2",
+    "level": "C1"
+  }
+];
+    const STORAGE_KEY = "ek_english_progress_v1";
+    const PERIOD_KEY = "ek_english_wotd_period";
+
+    let wotdPeriod = "day"; // "day" | "4h"
+    let manualOffset = 0;
+    let currentAudio = null;
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            words: p.words || {},
+            examScores: p.examScores || {},
+            totalAnswered: p.totalAnswered || 0,
+            totalCorrect: p.totalCorrect || 0,
+          };
+        }
+      } catch (_) {}
+      return { words: {}, examScores: {}, totalAnswered: 0, totalCorrect: 0 };
+    }
+
+    function stopAudio() {
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_) {}
+        currentAudio = null;
+      }
+      document.querySelectorAll(".btn-speaking").forEach(b => b.classList.remove("btn-speaking"));
+    }
+
+    function playWordAudio(clipId, btnEl) {
+      stopAudio();
+      if (btnEl) btnEl.classList.add("btn-speaking");
+      const cleanup = () => { if (btnEl) btnEl.classList.remove("btn-speaking"); };
+      try {
+        const audio = new Audio(`./assets/audio/${clipId}.m4a`);
+        audio.playsInline = true;
+        currentAudio = audio;
+        audio.onended = cleanup;
+        audio.onerror = cleanup;
+        const p = audio.play();
+        if (p && typeof p.catch === "function") p.catch(cleanup);
+      } catch (_) { cleanup(); }
+    }
+
+    function getTimeSlotIndex() {
+      const now = new Date();
+      const daysSinceEpoch = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+      if (wotdPeriod === "4h") {
+        const slot = Math.floor(now.getHours() / 4); // 0..5
+        return (daysSinceEpoch * 6 + slot + manualOffset) % WOTD_LIST.length;
+      }
+      return (daysSinceEpoch + manualOffset) % WOTD_LIST.length;
+    }
+
+    function renderWotd() {
+      if (!WOTD_LIST.length) return;
+      const idx = ((getTimeSlotIndex() % WOTD_LIST.length) + WOTD_LIST.length) % WOTD_LIST.length;
+      const item = WOTD_LIST[idx];
+
+      document.getElementById("period-day").classList.toggle("active", wotdPeriod === "day");
+      document.getElementById("period-4h").classList.toggle("active", wotdPeriod === "4h");
+      document.getElementById("wotd-period-badge").textContent = wotdPeriod === "day" ? "Günün Kelimesi" : "4 Saatlik Kelime";
+
+      document.getElementById("wotd-word").textContent = item.word;
+      const metaParts = [item.pos, item.level, item.source].filter(Boolean);
+      document.getElementById("wotd-meta").innerHTML = metaParts.map(p => `<span>${p}</span>`).join("<span>·</span>");
+      document.getElementById("wotd-meaning").textContent = item.meaning;
+      document.getElementById("wotd-en").textContent = `“${item.sentence}”`;
+      document.getElementById("wotd-tr").innerHTML = item.translation;
+
+      const noteBox = document.getElementById("wotd-note");
+      const extra = [item.related ? `İlişkili: ${item.related}` : "", item.notes].filter(Boolean).join(" · ");
+      if (extra) {
+        noteBox.textContent = extra;
+        noteBox.classList.remove("hidden");
+      } else {
+        noteBox.classList.add("hidden");
+      }
+
+      const btnUS = document.getElementById("wotd-listen-us");
+      const btnUK = document.getElementById("wotd-listen-uk");
+      const btnSent = document.getElementById("wotd-listen-sent");
+      btnUS.onclick = () => playWordAudio(`us_w_${item.id}`, btnUS);
+      btnUK.onclick = () => playWordAudio(`uk_w_${item.id}`, btnUK);
+      btnSent.onclick = () => playWordAudio(`us_s_${item.id}`, btnSent);
+    }
+
+    function renderSavedProgress() {
+      const store = loadStore();
+
+      // Update per-exam score badges
+      ["all", "sec1", "sec2", "sec3"].forEach(key => {
+        const el = document.getElementById(`score-${key}`);
+        const rec = store.examScores[key];
+        if (el && rec) {
+          el.textContent = `Son: %${rec.last} · En İyi: %${rec.best}`;
+          el.classList.remove("hidden");
+        }
+      });
+
+      const weakWords = Object.values(store.words)
+        .filter(w => w.needsReview)
+        .sort((a, b) => (b.wrongCount || 0) - (a.wrongCount || 0));
+
+      const weakCountPill = document.getElementById("weak-count-pill");
+      weakCountPill.textContent = `${weakWords.length} kelime`;
+
+      const overallEl = document.getElementById("overall-stat");
+      if (store.totalAnswered > 0) {
+        const acc = Math.round((store.totalCorrect / store.totalAnswered) * 100);
+        overallEl.textContent = `${store.totalAnswered} deneme · %${acc} doğruluk`;
+      } else {
+        overallEl.textContent = "";
+      }
+
+      const panel = document.getElementById("weak-panel");
+      const chipsWrap = document.getElementById("weak-chips");
+      const btnStart = document.getElementById("btn-start-weak");
+      const btnCopy = document.getElementById("btn-copy-weak");
+      const btnClear = document.getElementById("btn-clear-history");
+
+      chipsWrap.innerHTML = "";
+      if (weakWords.length > 0) {
+        panel.classList.add("has-items");
+        weakWords.forEach(w => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "weak-chip";
+          chip.title = "Telaffuzunu dinlemek için tıklayın";
+          chip.innerHTML = `<span>${w.word}</span><span class="cnt">${w.wrongCount}x</span>`;
+          chip.addEventListener("click", () => playWordAudio(`us_w_${w.id}`, chip));
+          chipsWrap.appendChild(chip);
+        });
+        btnStart.classList.remove("hidden");
+        btnCopy.classList.remove("hidden");
+        btnClear.classList.remove("hidden");
+      } else {
+        panel.classList.remove("has-items");
+        chipsWrap.innerHTML = `<span style="font-size:13px; color:var(--muted);">Henüz kayıtlı yanlış kelimeniz yok. Sınavları çözdükçe yanlış yaptığınız kelimeler burada otomatik toplanacak.</span>`;
+        btnStart.classList.add("hidden");
+        btnCopy.classList.add("hidden");
+        if (store.totalAnswered > 0) btnClear.classList.remove("hidden");
+        else btnClear.classList.add("hidden");
+      }
+
+      btnCopy.onclick = () => {
+        const lines = weakWords.map(w => `${w.word} (${w.source}, ${w.wrongCount}x yanlış)`).join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines).then(() => {
+            const old = btnCopy.textContent;
+            btnCopy.textContent = "Kopyalandı ✓";
+            setTimeout(() => btnCopy.textContent = old, 1800);
+          });
+        } else {
+          window.prompt("Zayıf kelimeleriniz (Ctrl/Cmd+C ile kopyalayın):", lines);
+        }
+      };
+
+      btnClear.onclick = () => {
+        if (window.confirm("Bu cihazdaki tüm sınav geçmişi ve zayıf kelime kayıtları sıfırlansın mı?")) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          renderSavedProgress();
+        }
+      };
+    }
+
+    // Init Word of the Day preference
+    try {
+      const savedPeriod = localStorage.getItem(PERIOD_KEY);
+      if (savedPeriod === "4h" || savedPeriod === "day") wotdPeriod = savedPeriod;
+    } catch (_) {}
+
+    document.getElementById("period-day").addEventListener("click", () => {
+      wotdPeriod = "day"; manualOffset = 0;
+      try { localStorage.setItem(PERIOD_KEY, "day"); } catch (_) {}
+      renderWotd();
+    });
+    document.getElementById("period-4h").addEventListener("click", () => {
+      wotdPeriod = "4h"; manualOffset = 0;
+      try { localStorage.setItem(PERIOD_KEY, "4h"); } catch (_) {}
+      renderWotd();
+    });
+    document.getElementById("wotd-next").addEventListener("click", () => {
+      manualOffset += 1;
+      renderWotd();
+    });
+
+    renderWotd();
+    renderSavedProgress();
+  </script>
 </body>
 </html>

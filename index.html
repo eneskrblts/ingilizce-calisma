@@ -11,46 +11,60 @@
   <title>Enes Karabulut · İngilizce Atölyesi</title>
   <style>
     :root {
-      --bg: #f6f3ec;
-      --card: #fffefb;
-      --surface: #efece4;
-      --border: #e3ddd1;
-      --fg: #1b2430;
-      --muted: #66707c;
-      --navy: #1d3557;
-      --navy-fg: #fffefb;
-      --navy-soft: rgba(29, 53, 87, 0.08);
-      --sage: #3d7a68;
-      --sage-soft: rgba(61, 122, 104, 0.12);
-      --error: #be4a43;
-      --error-soft: rgba(190, 74, 67, 0.11);
-      --error-border: rgba(190, 74, 67, 0.35);
-      --amber: #a86f1c;
-      --amber-soft: rgba(168, 111, 28, 0.12);
-      --shadow: 0 6px 24px rgba(27, 36, 48, 0.06), 0 1px 3px rgba(27, 36, 48, 0.04);
+      --bg: #faf8f4;
+      --card: #ffffff;
+      --surface: #f4f1ea;
+      --border: #e8e2d6;
+      --fg: #1b2838;
+      --muted: #5f6d7c;
+      --navy: #234b76;
+      --navy-fg: #ffffff;
+      --navy-soft: rgba(35, 75, 118, 0.08);
+      --sage: #2e856e;
+      --sage-soft: rgba(46, 133, 110, 0.11);
+      --error: #c44942;
+      --error-soft: rgba(196, 73, 66, 0.10);
+      --error-border: rgba(196, 73, 66, 0.35);
+      --amber: #b37317;
+      --amber-soft: rgba(179, 115, 23, 0.11);
+      --banner-bg: #fcf9f2;
+      --banner-scrim: linear-gradient(98deg, rgba(252, 249, 242, 0.96) 0%, rgba(252, 249, 242, 0.88) 52%, rgba(252, 249, 242, 0.12) 100%);
+      --banner-title: #1c3a5e;
+      --banner-sub: #4b5a6a;
+      --banner-eyebrow: #2e856e;
+      --pill-bg: rgba(255, 255, 255, 0.82);
+      --pill-border: rgba(35, 75, 118, 0.14);
+      --pill-fg: #234b76;
+      --shadow: 0 6px 24px rgba(27, 40, 56, 0.05), 0 1px 3px rgba(27, 40, 56, 0.03);
       --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #14171a;
-        --card: #1c2026;
-        --surface: #242a32;
-        --border: #2f3640;
-        --fg: #edeae2;
-        --muted: #98a2ae;
-        --navy: #84aad6;
-        --navy-fg: #111824;
-        --navy-soft: rgba(132, 170, 214, 0.14);
-        --sage: #62b197;
-        --sage-soft: rgba(98, 177, 151, 0.15);
-        --error: #e07670;
-        --error-soft: rgba(224, 118, 112, 0.15);
-        --error-border: rgba(224, 118, 112, 0.40);
-        --amber: #e3af59;
-        --amber-soft: rgba(227, 175, 89, 0.15);
-        --shadow: 0 8px 26px rgba(0, 0, 0, 0.36);
-      }
+    :root[data-theme="dark"] {
+      --bg: #15191f;
+      --card: #1d2229;
+      --surface: #252c35;
+      --border: #313945;
+      --fg: #eef0f3;
+      --muted: #9aa5b4;
+      --navy: #84b0de;
+      --navy-fg: #111824;
+      --navy-soft: rgba(132, 176, 222, 0.14);
+      --sage: #64b89d;
+      --sage-soft: rgba(100, 184, 157, 0.15);
+      --error: #e27872;
+      --error-soft: rgba(226, 120, 114, 0.15);
+      --error-border: rgba(226, 120, 114, 0.40);
+      --amber: #e4b15c;
+      --amber-soft: rgba(228, 177, 92, 0.15);
+      --banner-bg: #1b222c;
+      --banner-scrim: linear-gradient(98deg, rgba(24, 31, 41, 0.94) 0%, rgba(24, 31, 41, 0.84) 56%, rgba(24, 31, 41, 0.42) 100%);
+      --banner-title: #f3f0e8;
+      --banner-sub: rgba(243, 240, 232, 0.78);
+      --banner-eyebrow: #79c7ae;
+      --pill-bg: rgba(243, 240, 232, 0.12);
+      --pill-border: rgba(243, 240, 232, 0.20);
+      --pill-fg: #f3f0e8;
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.36);
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -73,46 +87,58 @@
       .page-wrap { padding: 30px 24px 72px; gap: 24px; }
     }
 
-    /* Full Editorial Hero Banner */
+    /* Full Editorial Hero Banner (Bright Sunlit Daylight) */
     .hero-banner {
       position: relative; border-radius: 22px; overflow: hidden;
-      background: #172d4c url('./assets/banner.jpg') right center / cover no-repeat;
-      box-shadow: var(--shadow); min-height: 200px; display: flex; align-items: flex-end;
+      background: var(--banner-bg) url('./assets/banner.jpg') right center / cover no-repeat;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow); min-height: 204px; display: flex; align-items: flex-end;
     }
     .hero-banner::before {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(100deg, rgba(18, 36, 63, 0.95) 0%, rgba(18, 36, 63, 0.84) 54%, rgba(18, 36, 63, 0.22) 100%);
+      background: var(--banner-scrim);
     }
     .hero-inner {
       position: relative; z-index: 1; padding: 24px 22px; width: 100%;
       display: flex; flex-direction: column; gap: 12px;
     }
     @media (min-width: 640px) {
-      .hero-banner { min-height: 228px; }
+      .hero-banner { min-height: 232px; }
       .hero-inner { padding: 30px 32px; }
+    }
+    .hero-top-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
     }
     .hero-brand-row { display: flex; align-items: center; gap: 14px; }
     .hero-logo {
       width: 56px; height: 56px; border-radius: 15px;
-      border: 1.5px solid rgba(246, 243, 236, 0.30);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32); flex-shrink: 0;
+      border: 1.5px solid rgba(35, 75, 118, 0.16);
+      box-shadow: 0 6px 18px rgba(27, 40, 56, 0.15); flex-shrink: 0;
     }
+    .theme-chip {
+      font-size: 12px; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px;
+      background: var(--pill-bg); border: 1px solid var(--pill-border); color: var(--pill-fg);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .theme-chip:hover { border-color: var(--navy); }
     .eyebrow {
       display: inline-block; font-size: 11px; font-weight: 700;
-      letter-spacing: 0.13em; text-transform: uppercase; color: #8ccbb5;
+      letter-spacing: 0.13em; text-transform: uppercase; color: var(--banner-eyebrow);
     }
     h1 {
       font-family: var(--serif); margin: 4px 0 0; font-size: 24px;
-      line-height: 1.18; letter-spacing: -0.015em; color: #f6f3ec;
+      line-height: 1.18; letter-spacing: -0.015em; color: var(--banner-title);
     }
     @media (min-width: 640px) { h1 { font-size: 30px; } }
-    .hero-sub { margin: 0; max-width: 500px; font-size: 14px; color: rgba(246, 243, 236, 0.82); line-height: 1.55; }
+    .hero-sub { margin: 0; max-width: 490px; font-size: 14px; color: var(--banner-sub); line-height: 1.55; }
     .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
     .hero-pill {
-      font-size: 11.5px; font-weight: 600; color: #f6f3ec;
-      background: rgba(246, 243, 236, 0.12); border: 1px solid rgba(246, 243, 236, 0.18);
+      font-size: 11.5px; font-weight: 600; color: var(--pill-fg);
+      background: var(--pill-bg); border: 1px solid var(--pill-border);
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      padding: 4px 10px; border-radius: 999px;
+      padding: 4px 11px; border-radius: 999px;
     }
 
     /* 2-Column Editorial Layout (Left: Exams + Mistakes | Right: Word of the Day) */
@@ -271,12 +297,15 @@
     <!-- Editorial Branded Hero Banner -->
     <header class="hero-banner">
       <div class="hero-inner">
-        <div class="hero-brand-row">
-          <img src="./assets/app-icon.png" alt="EK Logo" class="hero-logo" />
-          <div>
-            <span class="eyebrow">English Study Studio</span>
-            <h1>Enes Karabulut<br/>İngilizce Atölyesi</h1>
+        <div class="hero-top-row">
+          <div class="hero-brand-row">
+            <img src="./assets/app-icon.png" alt="EK Logo" class="hero-logo" />
+            <div>
+              <span class="eyebrow">English Study Studio</span>
+              <h1>Enes Karabulut<br/>İngilizce Atölyesi</h1>
+            </div>
           </div>
+          <button id="btn-home-theme" type="button" class="theme-chip">Koyu Tema</button>
         </div>
         <p class="hero-sub">Kişisel kelime defterinden oluşturulan bölüm bazlı sınavlar, günün kelimesi köşesi ve otomatik hata takibiyle sistemli İngilizce pratiği.</p>
         <div class="hero-pills">
@@ -1022,6 +1051,27 @@
         }
       };
     }
+
+    // Theme sync (Light by default even if OS is in Dark Mode; optional toggle)
+    (function initHomeTheme() {
+      const THEME_KEY = "ek_english_theme";
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+      } catch (_) {}
+      const btn = document.getElementById("btn-home-theme");
+      const updateLbl = () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        btn.textContent = isDark ? "Açık Tema" : "Koyu Tema";
+      };
+      btn.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+        updateLbl();
+      });
+      updateLbl();
+    })();
 
     // Init Word of the Day preference
     try {

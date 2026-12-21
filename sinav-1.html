@@ -11,79 +11,62 @@
   <title>Enes Karabulut · İngilizce Atölyesi (31 Soru)</title>
   <style>
     :root {
-      --bg: #f6f3ec;
-      --card: #fffefb;
-      --surface: #efece4;
-      --surface-hover: #e7e2d7;
-      --border: #e3ddd1;
-      --border-strong: #cfc7b8;
-      --fg: #1b2430;
-      --muted: #66707c;
-      --navy: #1d3557;
-      --navy-fg: #fffefb;
-      --navy-soft: rgba(29, 53, 87, 0.08);
-      --sage: #3d7a68;
-      --sage-soft: rgba(61, 122, 104, 0.12);
-      --sage-border: rgba(61, 122, 104, 0.45);
-      --error: #be4a43;
-      --error-soft: rgba(190, 74, 67, 0.11);
-      --error-border: rgba(190, 74, 67, 0.45);
-      --amber: #a86f1c;
-      --amber-soft: rgba(168, 111, 28, 0.12);
-      --shadow-sm: 0 1px 2px rgba(27, 36, 48, 0.04);
-      --shadow: 0 4px 18px rgba(27, 36, 48, 0.05), 0 1px 3px rgba(27, 36, 48, 0.04);
-      --shadow-lg: 0 12px 30px rgba(27, 36, 48, 0.10);
+      --bg: #faf8f4;
+      --card: #ffffff;
+      --surface: #f4f1ea;
+      --surface-hover: #ece7dc;
+      --border: #e8e2d6;
+      --border-strong: #d5cdbe;
+      --fg: #1b2838;
+      --muted: #5f6d7c;
+      --navy: #234b76;
+      --navy-fg: #ffffff;
+      --navy-soft: rgba(35, 75, 118, 0.08);
+      --sage: #2e856e;
+      --sage-soft: rgba(46, 133, 110, 0.11);
+      --sage-border: rgba(46, 133, 110, 0.42);
+      --error: #c44942;
+      --error-soft: rgba(196, 73, 66, 0.10);
+      --error-border: rgba(196, 73, 66, 0.40);
+      --amber: #b37317;
+      --amber-soft: rgba(179, 115, 23, 0.11);
+      --banner-bg: #fcf9f2;
+      --banner-scrim: linear-gradient(96deg, rgba(252, 249, 242, 0.96) 0%, rgba(252, 249, 242, 0.88) 54%, rgba(252, 249, 242, 0.12) 100%);
+      --banner-title: #1c3a5e;
+      --banner-sub: #4b5a6a;
+      --banner-eyebrow: #2e856e;
+      --shadow-sm: 0 1px 2px rgba(27, 40, 56, 0.04);
+      --shadow: 0 4px 18px rgba(27, 40, 56, 0.045), 0 1px 3px rgba(27, 40, 56, 0.03);
+      --shadow-lg: 0 12px 28px rgba(27, 40, 56, 0.09);
       --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #14171a;
-        --card: #1c2026;
-        --surface: #242a32;
-        --surface-hover: #2c333d;
-        --border: #2f3640;
-        --border-strong: #434d5b;
-        --fg: #edeae2;
-        --muted: #98a2ae;
-        --navy: #84aad6;
-        --navy-fg: #111824;
-        --navy-soft: rgba(132, 170, 214, 0.14);
-        --sage: #62b197;
-        --sage-soft: rgba(98, 177, 151, 0.15);
-        --sage-border: rgba(98, 177, 151, 0.50);
-        --error: #e07670;
-        --error-soft: rgba(224, 118, 112, 0.15);
-        --error-border: rgba(224, 118, 112, 0.50);
-        --amber: #e3af59;
-        --amber-soft: rgba(227, 175, 89, 0.15);
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-        --shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
-        --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.48);
-      }
-    }
-
     :root[data-theme="dark"] {
-      --bg: #14171a;
-      --card: #1c2026;
-      --surface: #242a32;
-      --surface-hover: #2c333d;
-      --border: #2f3640;
-      --border-strong: #434d5b;
-      --fg: #edeae2;
-      --muted: #98a2ae;
-      --navy: #84aad6;
+      --bg: #15191f;
+      --card: #1d2229;
+      --surface: #252c35;
+      --surface-hover: #2e3641;
+      --border: #313945;
+      --border-strong: #444f5e;
+      --fg: #eef0f3;
+      --muted: #9aa5b4;
+      --navy: #84b0de;
       --navy-fg: #111824;
-      --navy-soft: rgba(132, 170, 214, 0.14);
-      --sage: #62b197;
-      --sage-soft: rgba(98, 177, 151, 0.15);
-      --sage-border: rgba(98, 177, 151, 0.50);
-      --error: #e07670;
-      --error-soft: rgba(224, 118, 112, 0.15);
-      --error-border: rgba(224, 118, 112, 0.50);
-      --amber: #e3af59;
-      --amber-soft: rgba(227, 175, 89, 0.15);
+      --navy-soft: rgba(132, 176, 222, 0.14);
+      --sage: #64b89d;
+      --sage-soft: rgba(100, 184, 157, 0.15);
+      --sage-border: rgba(100, 184, 157, 0.48);
+      --error: #e27872;
+      --error-soft: rgba(226, 120, 114, 0.15);
+      --error-border: rgba(226, 120, 114, 0.48);
+      --amber: #e4b15c;
+      --amber-soft: rgba(228, 177, 92, 0.15);
+      --banner-bg: #1b222c;
+      --banner-scrim: linear-gradient(96deg, rgba(24, 31, 41, 0.94) 0%, rgba(24, 31, 41, 0.84) 56%, rgba(24, 31, 41, 0.42) 100%);
+      --banner-title: #f3f0e8;
+      --banner-sub: rgba(243, 240, 232, 0.78);
+      --banner-eyebrow: #79c7ae;
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
       --shadow: 0 6px 22px rgba(0, 0, 0, 0.32);
       --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.48);
@@ -146,22 +129,22 @@
     /* Compact Branded Studio Banner inside Exam */
     .studio-banner {
       position: relative; border-radius: 18px; overflow: hidden;
-      background: #172d4c url('./assets/banner.jpg') right center / cover no-repeat;
-      border: 1px solid rgba(29, 53, 87, 0.25); box-shadow: var(--shadow);
+      background: var(--banner-bg) url('./assets/banner.jpg') right center / cover no-repeat;
+      border: 1px solid var(--border); box-shadow: var(--shadow);
       min-height: 108px; display: flex; align-items: center;
     }
     .studio-banner::before {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(95deg, rgba(20, 39, 68, 0.94) 0%, rgba(20, 39, 68, 0.85) 58%, rgba(20, 39, 68, 0.28) 100%);
+      background: var(--banner-scrim);
     }
     .studio-banner-inner { position: relative; z-index: 1; padding: 16px 20px; display: flex; align-items: center; gap: 14px; width: 100%; }
     @media (min-width: 600px) { .studio-banner { min-height: 124px; } .studio-banner-inner { padding: 20px 26px; gap: 16px; } }
-    .banner-logo { width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid rgba(246, 243, 236, 0.28); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); flex-shrink: 0; }
+    .banner-logo { width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid rgba(35, 75, 118, 0.16); box-shadow: 0 6px 16px rgba(27, 40, 56, 0.14); flex-shrink: 0; }
     @media (min-width: 600px) { .banner-logo { width: 54px; height: 54px; } }
-    .banner-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8ccbb5; margin-bottom: 3px; }
-    .banner-heading { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 700; color: #f6f3ec; line-height: 1.2; }
+    .banner-eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--banner-eyebrow); margin-bottom: 3px; }
+    .banner-heading { margin: 0; font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--banner-title); line-height: 1.2; }
     @media (min-width: 600px) { .banner-heading { font-size: 22px; } }
-    .banner-caption { margin: 4px 0 0; font-size: 12.5px; color: rgba(246, 243, 236, 0.80); }
+    .banner-caption { margin: 4px 0 0; font-size: 12.5px; color: var(--banner-sub); }
 
     /* Collapsible Filter & Settings Drawer */
     .drawer { max-width: 760px; margin: 0 auto; padding: 0 16px; }
@@ -1354,16 +1337,20 @@
     }
 
     function initThemeButton() {
+      const THEME_KEY = "ek_english_theme";
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === "dark" || saved === "light") document.documentElement.setAttribute("data-theme", saved);
+      } catch (_) {}
       const btn = document.getElementById("btn-theme");
       const updateLabel = () => {
-        const cur = document.documentElement.getAttribute("data-theme");
-        const isDark = cur === "dark" || (!cur && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
         btn.textContent = isDark ? "Açık Tema" : "Koyu Tema";
       };
       btn.addEventListener("click", () => {
-        const cur = document.documentElement.getAttribute("data-theme");
-        const isDark = cur === "dark" || (!cur && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
         updateLabel();
       });
       updateLabel();

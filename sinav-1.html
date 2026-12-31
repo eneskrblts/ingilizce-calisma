@@ -208,6 +208,7 @@
     .q-meta { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); flex-wrap: wrap; }
     .q-num { font-family: var(--serif); font-weight: 700; font-size: 14px; color: var(--navy); }
     .lvl-tag { padding: 2px 8px; border-radius: 6px; background: var(--surface); color: var(--fg); font-size: 11px; font-weight: 700; }
+    .new-flag { padding: 2px 8px; border-radius: 999px; background: var(--sage-soft); color: var(--sage); font-size: 11px; font-weight: 700; }
     .weak-flag { padding: 2px 8px; border-radius: 999px; background: var(--amber-soft); color: var(--amber); font-size: 11px; font-weight: 700; }
     .status-tag { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
     .status-tag.ok { background: var(--sage-soft); color: var(--sage); }
@@ -350,13 +351,22 @@
         </div>
       </div>
 
-      <div class="ctrl-block">
-        <span class="ctrl-label">Durum Filtresi</span>
-        <div class="pill-row">
-          <button data-status="all" class="status-tab pill active">Tümü</button>
-          <button data-status="unanswered" class="status-tab pill">Çözülmemiş</button>
-          <button data-status="wrong" class="status-tab pill">Yanlışlarım</button>
-          <button data-status="correct" class="status-tab pill">Doğrularım</button>
+      <div class="drawer-grid">
+        <div class="ctrl-block">
+          <span class="ctrl-label">Durum Filtresi</span>
+          <div class="pill-row">
+            <button data-status="all" class="status-tab pill active">Tümü</button>
+            <button data-status="unanswered" class="status-tab pill">Çözülmemiş</button>
+            <button data-status="wrong" class="status-tab pill">Yanlışlarım</button>
+            <button data-status="correct" class="status-tab pill">Doğrularım</button>
+          </div>
+        </div>
+        <div class="ctrl-block">
+          <span class="ctrl-label">Soru Sıralaması</span>
+          <div class="pill-row">
+            <button id="sort-newest" type="button" class="pill active">En Yeni Önce</button>
+            <button id="sort-oldest" type="button" class="pill">Eskiden Yeniye</button>
+          </div>
         </div>
       </div>
 
@@ -1813,9 +1823,14 @@
     const lockedSection = (paramSec === "1" || paramSec === "2" || paramSec === "3") ? Number(paramSec) : null;
     const isWeakLaunch = paramMode === "weak";
 
+    const LATEST_SOURCE = QUESTIONS_MASTER.length
+      ? [...QUESTIONS_MASTER].sort((a, b) => b.id - a.id)[0].source
+      : null;
+
     let examKey = lockedSection ? `sec${lockedSection}` : (isWeakLaunch ? "weak" : "all");
     let viewMode = "card";
     let mode = "instant";
+    let sortOrder = "newest"; // "newest" | "oldest"
     let activeSection = "all";
     let sourceFilter = "all";
     let statusFilter = "all";
@@ -1987,6 +2002,22 @@
       return arr;
     }
 
+    const SOURCE_RECENCY = {};
+    QUESTIONS_MASTER.forEach(q => {
+      const s = q.source || "";
+      SOURCE_RECENCY[s] = Math.max(SOURCE_RECENCY[s] || 0, q.id);
+    });
+
+    function sortQuestionsByOrder(arr) {
+      if (sortOrder === "newest") {
+        return arr.sort((a, b) => {
+          const diffSrc = (SOURCE_RECENCY[b.source || ""] || 0) - (SOURCE_RECENCY[a.source || ""] || 0);
+          return diffSrc !== 0 ? diffSrc : (b.id - a.id);
+        });
+      }
+      return arr.sort((a, b) => a.id - b.id);
+    }
+
     function cloneAndPrepare(shuffleAll = false) {
       const pool = getBasePool();
       questions = pool.map(q => ({
@@ -1994,7 +2025,9 @@
         options: shuffleAll ? shuffleArray([...q.options]) : [...q.options]
       }));
       if (shuffleAll) {
-        questions = [1, 2, 3].flatMap(sec => shuffleArray(questions.filter(q => q.section === sec)));
+        questions = shuffleArray(questions);
+      } else {
+        sortQuestionsByOrder(questions);
       }
       populateSourceFilter();
       updateBannerForMode();
@@ -2063,6 +2096,8 @@
 
       document.getElementById("mode-instant").classList.toggle("active", mode === "instant");
       document.getElementById("mode-exam").classList.toggle("active", mode === "exam");
+      document.getElementById("sort-newest").classList.toggle("active", sortOrder === "newest");
+      document.getElementById("sort-oldest").classList.toggle("active", sortOrder === "oldest");
       document.getElementById("accent-us").classList.toggle("active", speechAccent === "en-US");
       document.getElementById("accent-uk").classList.toggle("active", speechAccent === "en-GB");
       document.getElementById("rate-toggle").textContent = speechRate === 1.0 ? "Hız: 1.0x" : "Hız: 0.75x";
@@ -2228,6 +2263,8 @@
         else statusTag = '<span class="status-tag empty">Boş</span>';
       }
 
+      const isLatestBatch = Boolean(LATEST_SOURCE && q.source === LATEST_SOURCE);
+
       const topRow = document.createElement("div");
       topRow.className = "q-top";
       topRow.innerHTML = `
@@ -2235,6 +2272,7 @@
           <span class="q-num">Soru ${qNumber}</span>
           <span>·</span><span>${q.source}</span>
           <span>·</span><span class="lvl-tag">${q.level}</span>
+          ${isLatestBatch ? '<span class="new-flag">Yeni</span>' : ""}
           ${wasWeakBefore ? `<span class="weak-flag">Tekrar (${hist.wrongCount}x yanlış)</span>` : ""}
         </div>
         <div style="display:flex; align-items:center; gap:8px;" data-right-slot>${statusTag}</div>
@@ -2395,14 +2433,25 @@
         }
       } else {
         cardNavWrap.classList.add("hidden");
-        let lastSec = null;
+        let lastGroup = null;
         visibleQs.forEach(q => {
-          if (!lockedSection && statusFilter === "all" && q.section !== lastSec) {
-            lastSec = q.section;
-            const sh = document.createElement("div");
-            sh.className = "sec-divider";
-            sh.innerHTML = `<h2>${SECTION_META[q.section].fullTitle}</h2><p>${SECTION_META[q.section].desc}</p>`;
-            container.appendChild(sh);
+          if (statusFilter === "all") {
+            if (sortOrder === "newest") {
+              if (sourceFilter === "all" && q.source !== lastGroup) {
+                lastGroup = q.source;
+                const sh = document.createElement("div");
+                sh.className = "sec-divider";
+                const isLatest = q.source === LATEST_SOURCE;
+                sh.innerHTML = `<h2>${q.source}${isLatest ? " · En Yeni Eklenenler" : ""}</h2>`;
+                container.appendChild(sh);
+              }
+            } else if (!lockedSection && q.section !== lastGroup) {
+              lastGroup = q.section;
+              const sh = document.createElement("div");
+              sh.className = "sec-divider";
+              sh.innerHTML = `<h2>${SECTION_META[q.section].fullTitle}</h2><p>${SECTION_META[q.section].desc}</p>`;
+              container.appendChild(sh);
+            }
           }
           container.appendChild(buildQuestionCard(q, storeSnapshot));
         });
@@ -2452,6 +2501,19 @@
       const vis = getVisibleQuestions();
       if (e.key === "ArrowRight" && currentCardIndex < vis.length - 1) { stopSpeech(); currentCardIndex++; renderQuestions(); }
       else if (e.key === "ArrowLeft" && currentCardIndex > 0) { stopSpeech(); currentCardIndex--; renderQuestions(); }
+    });
+
+    document.getElementById("sort-newest").addEventListener("click", () => {
+      if (sortOrder === "newest") return;
+      stopSpeech(); sortOrder = "newest"; currentCardIndex = 0;
+      sortQuestionsByOrder(questions);
+      populateSourceFilter(); updateUI(); renderQuestions();
+    });
+    document.getElementById("sort-oldest").addEventListener("click", () => {
+      if (sortOrder === "oldest") return;
+      stopSpeech(); sortOrder = "oldest"; currentCardIndex = 0;
+      sortQuestionsByOrder(questions);
+      populateSourceFilter(); updateUI(); renderQuestions();
     });
 
     document.getElementById("accent-us").addEventListener("click", () => { speechAccent = "en-US"; updateUI(); });
